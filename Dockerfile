@@ -4,7 +4,7 @@
 # oxipng, JPEG capped at quality 85 through jpegoptim) so the repository keeps the originals and
 # the image ships the small copies. The second is the server: nginx-unprivileged, so the container
 # never runs as root.
-FROM alpine:3.23 AS optimize
+FROM alpine:3.24 AS optimize
 RUN apk add --no-cache oxipng jpegoptim
 WORKDIR /site
 COPY images ./images
