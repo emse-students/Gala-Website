@@ -13,6 +13,12 @@ RUN find images -name '*.png' -print0 | xargs -0 -n1 -P4 oxipng --opt 4 --strip 
  && du -sh images
 
 FROM nginxinc/nginx-unprivileged:1.29-alpine
+# The security updates Alpine has published since the base image was built: the base is rebuilt
+# rarely and carries the packages of its build day. `apk` needs root, so the user is switched for
+# this one line and set back to the image's own (uid 101, `nginx`).
+USER root
+RUN apk upgrade --no-cache
+USER 101
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 COPY security-headers.conf /etc/nginx/security-headers.conf
 COPY index.html style.css /usr/share/nginx/html/
